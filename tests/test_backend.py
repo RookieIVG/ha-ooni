@@ -55,6 +55,14 @@ def test_decode_no_reading() -> None:
     assert packet.probe_p2 is None
 
 
+def test_decode_unplugged_ambient() -> None:
+    packet = PacketNotify.decode(_payload(0x1C, (0, 0, 0, 23)))
+    assert packet.ambient_a is None
+    assert packet.ambient_b is None
+    # Probes have their own connected flag, so 0 stays a valid reading.
+    assert packet.probe_p1 == 0
+
+
 @pytest.mark.parametrize("length", [0, 6, 10])
 def test_decode_too_short(length: int) -> None:
     with pytest.raises(DecodeError):

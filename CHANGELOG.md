@@ -15,6 +15,9 @@ All notable changes to this project are documented in this file. Versions follow
 - Temperatures were far too low when the thermometer was set to Fahrenheit. The
   device always sends Celsius, so the conversion added in 1.2.0 was wrong and has
   been removed.
+- Ambient sensors show *unknown* instead of 0 °C while they are unplugged. A true
+  reading of exactly 0 °C is also shown as *unknown*, because the device sends the
+  same value for both.
 
 ## [1.2.0] - 2026-12-27
 

@@ -70,7 +70,7 @@ This is a custom integration, so add it as a **Custom repository**:
 
 - Check the **Bluetooth connection** sensor. If it is `Off`, the device is out of range or turned off. All measurement sensors are unavailable while disconnected.
 - A probe sensor shows *unknown* if no probe is plugged in (confirm with the matching **Probe connected** sensor).
-- A temperature sensor shows *unknown* while the thermometer is connected but reports no valid reading for it.
+- A temperature sensor shows *unknown* while the thermometer is connected but reports no valid reading for it. The ambient sensors show *unknown* while they are unplugged, and also at exactly 0 °C, because the device does not distinguish the two.
 
 **Enable debug logging**
 

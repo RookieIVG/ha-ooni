@@ -25,6 +25,16 @@ def _decode_temperature(data: bytes) -> int | None:
     return value if value < _NO_READING_LIMIT else None
 
 
+def _decode_ambient(data: bytes) -> int | None:
+    """Decode an ambient temperature; None if no sensor is attached.
+
+    Unlike the probes, no "connected" flag is known for the ambient sensors. The
+    device sends 0 for both while they are unplugged (seen on a real device), so
+    a true 0 °C reading cannot be told apart and is reported as None as well.
+    """
+    return _decode_temperature(data) or None
+
+
 def from_scaled_nullable(data: bytes, scale: float, null: int) -> float | None:
     if (value := from_nullable(data, null)) is None:
         return None
@@ -102,8 +112,8 @@ class PacketNotify(Packet):
 
         flag = data[0]  # e.g. 0x14
         # Sensor B comes first in the payload (verified on a real device).
-        ambient_b = _decode_temperature(data[2:4])
-        ambient_a = _decode_temperature(data[4:6])
+        ambient_b = _decode_ambient(data[2:4])
+        ambient_a = _decode_ambient(data[4:6])
         probe_p1 = _decode_temperature(data[6:8])
         probe_p2 = _decode_temperature(data[8:10])
         battery = data[10]  # battery percentage
