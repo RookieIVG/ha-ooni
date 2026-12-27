@@ -15,7 +15,7 @@ _MIN_NOTIFY_LEN = 11
 
 # Raw temperatures at or above this limit mean "no reading": a captured sample
 # contained 31868 (0x7C7C). The limit is far above anything the device can
-# measure (even 950 °F at ten raw units per degree is only 9500).
+# measure in °C.
 _NO_READING_LIMIT = 10000
 
 
@@ -117,8 +117,8 @@ class PacketNotify(Packet):
             else TemperatureUnit.FARENHEIT
         )
 
-        # Temperatures are passed on unscaled, in the unit given by
-        # `temperature_unit`; the sensor platform converts them to Celsius.
+        # The device always sends whole degrees Celsius. `temperature_unit` only
+        # describes its display (verified: display 81 °F, raw value 27).
         return cls(
             battery=battery,
             ambient_a=ambient_a,
