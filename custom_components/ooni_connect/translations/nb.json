@@ -1,0 +1,61 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "bluetooth_confirm": {
+        "title": "Legg til Ooni Connect-enhet",
+        "description": "Vil du konfigurere **{name}**?"
+      },
+      "user": {
+        "title": "Legg til Ooni Connect-enhet",
+        "description": "Velg Ooni-termometeret du vil legge til. Sørg for at det er slått på og ikke er koblet til Ooni-appen.",
+        "data": {
+          "address": "Enhet"
+        }
+      },
+      "connection_check": {
+        "title": "Enheten ble funnet, men kan ikke nås",
+        "description": "**{name}** ble funnet via Bluetooth (signalstyrke: {rssi} dBm), men Home Assistant kunne ikke koble til.\n\n**Feil:** `{error}`\n\nEnheten blir lagt til, men **ingen sensordata vises før en tilkobling lykkes**.\n\nVanlige årsaker:\n- **Ooni-appen er åpen** på en telefon i nærheten — lukk den helt, den blokkerer andre tilkoblinger\n- **Paringsproblem** — tilbakestill termometeret til fabrikkinnstillingene\n- **For få ledige tilkoblinger i Bluetooth-proxyen** — legg til en proxy til i nærheten av enheten\n- **Proxyen er for langt unna** — flytt en proxy nærmere ovnen\n\nHome Assistant fortsetter å prøve automatisk i bakgrunnen.",
+        "submit": "Legg til likevel"
+      }
+    },
+    "abort": {
+      "already_configured": "Enheten er allerede konfigurert",
+      "not_ooni_device": "Dette ser ikke ut til å være en Ooni-enhet.",
+      "no_devices_found": "Fant ingen Ooni-enheter. Sørg for at termometeret er slått på og ikke er koblet til Ooni-appen."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery": {
+        "name": "Batteri"
+      },
+      "ambient_a": {
+        "name": "Omgivelsestemperatur A"
+      },
+      "ambient_b": {
+        "name": "Omgivelsestemperatur B"
+      },
+      "probe_p1": {
+        "name": "Sonde 1"
+      },
+      "probe_p2": {
+        "name": "Sonde 2"
+      }
+    },
+    "binary_sensor": {
+      "status_connected": {
+        "name": "Bluetooth-tilkobling"
+      },
+      "probe_p1_connected": {
+        "name": "Sonde 1 tilkoblet"
+      },
+      "probe_p2_connected": {
+        "name": "Sonde 2 tilkoblet"
+      },
+      "eco_mode": {
+        "name": "Øko-modus"
+      }
+    }
+  }
+}

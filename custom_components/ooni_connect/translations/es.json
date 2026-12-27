@@ -1,0 +1,61 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "bluetooth_confirm": {
+        "title": "Añadir dispositivo Ooni Connect",
+        "description": "¿Quieres configurar **{name}**?"
+      },
+      "user": {
+        "title": "Añadir dispositivo Ooni Connect",
+        "description": "Selecciona el termómetro Ooni que quieres añadir. Asegúrate de que está encendido y no está conectado a la aplicación de Ooni.",
+        "data": {
+          "address": "Dispositivo"
+        }
+      },
+      "connection_check": {
+        "title": "Dispositivo detectado, pero no accesible",
+        "description": "Se ha detectado **{name}** por Bluetooth (intensidad de la señal: {rssi} dBm), pero Home Assistant no ha podido conectarse.\n\n**Error:** `{error}`\n\nEl dispositivo se añadirá, pero **no aparecerán datos de los sensores hasta que se establezca una conexión**.\n\nCausas habituales:\n- **La aplicación de Ooni está abierta** en un teléfono cercano — ciérrala por completo, ya que bloquea otras conexiones\n- **Problema de vinculación** — restablece el termómetro a los valores de fábrica\n- **No hay suficientes conexiones libres en el proxy Bluetooth** — añade otro proxy cerca del dispositivo\n- **Proxy demasiado lejos** — acerca un proxy al horno\n\nHome Assistant seguirá intentándolo automáticamente en segundo plano.",
+        "submit": "Añadir de todos modos"
+      }
+    },
+    "abort": {
+      "already_configured": "El dispositivo ya está configurado",
+      "not_ooni_device": "Este no parece ser un dispositivo Ooni.",
+      "no_devices_found": "No se han encontrado dispositivos Ooni. Asegúrate de que el termómetro está encendido y no está conectado a la aplicación de Ooni."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery": {
+        "name": "Batería"
+      },
+      "ambient_a": {
+        "name": "Temperatura ambiente A"
+      },
+      "ambient_b": {
+        "name": "Temperatura ambiente B"
+      },
+      "probe_p1": {
+        "name": "Sonda 1"
+      },
+      "probe_p2": {
+        "name": "Sonda 2"
+      }
+    },
+    "binary_sensor": {
+      "status_connected": {
+        "name": "Conexión Bluetooth"
+      },
+      "probe_p1_connected": {
+        "name": "Sonda 1 conectada"
+      },
+      "probe_p2_connected": {
+        "name": "Sonda 2 conectada"
+      },
+      "eco_mode": {
+        "name": "Modo eco"
+      }
+    }
+  }
+}
