@@ -10,8 +10,9 @@ from ooni_connect_bluetooth.exceptions import DecodeError
 from ooni_connect_bluetooth.packets import PacketNotify, TemperatureUnit
 
 
-def _payload(flag: int) -> bytes:
-    return bytes([flag, 0]) + struct.pack("<HHHH", 250, 240, 60, 70) + bytes([80])
+def _payload(flag: int, temperatures=(240, 250, 60, 70)) -> bytes:
+    """Build a packet; temperatures are ordered ambient B, ambient A, P1, P2."""
+    return bytes([flag, 0]) + struct.pack("<HHHH", *temperatures) + bytes([80])
 
 
 def test_decode_values() -> None:
@@ -36,6 +37,14 @@ def test_decode_flags(flag, p1, p2, eco, unit) -> None:
     assert packet.probe_p2_connected is p2
     assert packet.eco_mode is eco
     assert packet.temperature_unit is unit
+
+
+def test_decode_no_reading() -> None:
+    packet = PacketNotify.decode(_payload(0x1C, (31868, 9999, 10000, 0xFFFF)))
+    assert packet.ambient_b is None
+    assert packet.ambient_a == 9999
+    assert packet.probe_p1 is None
+    assert packet.probe_p2 is None
 
 
 @pytest.mark.parametrize("length", [0, 6, 10])
