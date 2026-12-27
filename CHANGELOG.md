@@ -1,0 +1,74 @@
+# Changelog
+
+All notable changes to this project are documented in this file. Versions follow
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Fixed
+
+- Ambient temperatures A and B were swapped
+  ([#2](https://github.com/RookieIVG/ha-ooni/issues/2)). Entity IDs stay the same,
+  so **history recorded before this version is stored under the other sensor**.
+  Check automations that use only one of the two.
+- Sensors without a valid reading show *unknown* instead of a bogus value such as
+  31868 °C.
+- Readings are converted to Celsius when the thermometer is set to Fahrenheit.
+- Reloading the integration while it was connecting could leave the Bluetooth
+  connection open and block reconnecting.
+- Existing entries without a unique ID are no longer discovered again.
+- Restored the correct name and zip download in the HACS metadata.
+
+### Changed
+
+- Connecting no longer delays Home Assistant startup.
+
+### Development
+
+- Added tests for the Bluetooth backend and run them in CI.
+- Removed the duplicate HACS and hassfest workflows.
+
+## [1.1.2] - 2026-06-03
+
+### Added
+
+- Connection check during setup that explains why the device is unreachable.
+- Cooldown between reconnect attempts, with a longer wait when a Bluetooth proxy
+  has no free connection slots.
+
+## [1.1.1] - 2026-06-03
+
+### Added
+
+- Releases include an installable zip file.
+
+## [1.1.0] - 2026-06-03
+
+### Added
+
+- English and German translations.
+
+### Changed
+
+- The Bluetooth backend is bundled with the integration.
+
+### Fixed
+
+- The connection sensor reports a lost connection, and measurements become
+  unavailable instead of keeping their last value
+  ([#1](https://github.com/RookieIVG/ha-ooni/issues/1)).
+
+## [1.0.1] - 2026-02-05
+
+- No code changes; same commit as 1.0.0.
+
+## [1.0.0] - 2026-01-20
+
+- Initial release.
+
+[Unreleased]: https://github.com/RookieIVG/ha-ooni/compare/1.1.2...HEAD
+[1.1.2]: https://github.com/RookieIVG/ha-ooni/compare/1.1.1...1.1.2
+[1.1.1]: https://github.com/RookieIVG/ha-ooni/compare/1.1.0...1.1.1
+[1.1.0]: https://github.com/RookieIVG/ha-ooni/compare/1.0.1...1.1.0
+[1.0.1]: https://github.com/RookieIVG/ha-ooni/compare/1.0.0...1.0.1
+[1.0.0]: https://github.com/RookieIVG/ha-ooni/releases/tag/1.0.0

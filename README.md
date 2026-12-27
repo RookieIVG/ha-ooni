@@ -69,7 +69,8 @@ This is a custom integration, so add it as a **Custom repository**:
 **Sensors are "Unavailable"**
 
 - Check the **Bluetooth connection** sensor. If it is `Off`, the device is out of range or turned off. All measurement sensors are unavailable while disconnected.
-- A probe sensor shows *unavailable* if no probe is plugged in (confirm with the matching **Probe connected** sensor).
+- A probe sensor shows *unknown* if no probe is plugged in (confirm with the matching **Probe connected** sensor).
+- A temperature sensor shows *unknown* while the thermometer is connected but reports no valid reading for it.
 
 **Enable debug logging**
 
@@ -92,7 +93,19 @@ BLE communication is handled by the `ooni_connect_bluetooth` package, which is *
 
 ## 🤝 Contributing
 
-Issues and pull requests are welcome via the [issue tracker](https://github.com/RookieIVG/ha-ooni/issues). The `Validate` workflow runs `hassfest` and HACS validation on every push.
+Issues and pull requests are welcome via the [issue tracker](https://github.com/RookieIVG/ha-ooni/issues). The `Validate` workflow runs `hassfest`, HACS validation and the tests on every push.
+
+Run the tests locally with:
+
+```bash
+pip install -r requirements_test.txt
+```
+
+```bash
+pytest tests
+```
+
+Notable changes are listed in the [changelog](CHANGELOG.md).
 
 ## 📄 License
 

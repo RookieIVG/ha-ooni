@@ -8,10 +8,21 @@ from typing import Self
 from .exceptions import DecodeError
 
 # --- Minimum bytes the notify payload must contain ---------------------------
-# decode() reads flag=data[0], ambient_a=data[2:4], ambient_b=data[4:6],
+# decode() reads flag=data[0], ambient_b=data[2:4], ambient_a=data[4:6],
 # probe_p1=data[6:8], probe_p2=data[8:10], battery=data[10].
 # The highest index accessed is 10, so we need at least 11 bytes.
 _MIN_NOTIFY_LEN = 11
+
+# Raw temperatures at or above this limit mean "no reading": a captured sample
+# contained 31868 (0x7C7C). The limit is far above anything the device can
+# measure (even 950 °F at ten raw units per degree is only 9500).
+_NO_READING_LIMIT = 10000
+
+
+def _decode_temperature(data: bytes) -> int | None:
+    """Decode a raw little-endian temperature; None if there is no reading."""
+    value = struct.unpack("<H", data)[0]
+    return value if value < _NO_READING_LIMIT else None
 
 
 def from_scaled_nullable(data: bytes, scale: float, null: int) -> float | None:
@@ -70,10 +81,10 @@ class TemperatureUnit(str, Enum):
 @dataclass
 class PacketNotify(Packet):
     battery: int
-    ambient_a: int
-    ambient_b: int
-    probe_p1: int
-    probe_p2: int
+    ambient_a: int | None
+    ambient_b: int | None
+    probe_p1: int | None
+    probe_p2: int | None
     probe_p1_connected: bool = False
     probe_p2_connected: bool = False
     eco_mode: bool = False
@@ -90,10 +101,11 @@ class PacketNotify(Packet):
             raise DecodeError("Packet too short")
 
         flag = data[0]  # e.g. 0x14
-        ambient_a = struct.unpack("<H", data[2:4])[0]
-        ambient_b = struct.unpack("<H", data[4:6])[0]
-        probe_p1 = struct.unpack("<H", data[6:8])[0]
-        probe_p2 = struct.unpack("<H", data[8:10])[0]
+        # Sensor B comes first in the payload (verified on a real device).
+        ambient_b = _decode_temperature(data[2:4])
+        ambient_a = _decode_temperature(data[4:6])
+        probe_p1 = _decode_temperature(data[6:8])
+        probe_p2 = _decode_temperature(data[8:10])
         battery = data[10]  # battery percentage
 
         probe_p1_connected = (flag & 0x04) >> 2
@@ -105,28 +117,8 @@ class PacketNotify(Packet):
             else TemperatureUnit.FARENHEIT
         )
 
-        # ---------------------------------------------------------------------
-        # TODO (calibration required): the four temperature fields are returned
-        # here as RAW uint16 values, not real temperatures. In a captured
-        # sample ambient_b was 31868, which looks like a "no reading" sentinel
-        # rather than a temperature. This module already ships the helpers to
-        # handle that (`from_scaled_nullable`, `from_nullable`) but they are not
-        # applied yet, so the Home Assistant integration currently displays the
-        # raw numbers under a °C label.
-        #
-        # Once the protocol's scale factor and null sentinel are known, replace
-        # the raw unpacks above with, for example:
-        #
-        #     SCALE = 10.0          # raw units per degree (to be measured)
-        #     NULL = 0xFFFF         # sentinel for "no reading" (to be measured)
-        #     ambient_a = from_scaled_nullable(data[2:4], SCALE, NULL)
-        #
-        # Returning None for a disconnected/idle channel lets HA show the sensor
-        # as unavailable instead of a bogus value. Also consider normalising all
-        # temperatures to a single unit (e.g. always Celsius) so the integration
-        # doesn't have to guess based on `temperature_unit`.
-        # ---------------------------------------------------------------------
-
+        # Temperatures are passed on unscaled, in the unit given by
+        # `temperature_unit`; the sensor platform converts them to Celsius.
         return cls(
             battery=battery,
             ambient_a=ambient_a,

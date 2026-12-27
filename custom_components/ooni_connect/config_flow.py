@@ -47,8 +47,9 @@ class OoniConnectConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     ) -> FlowResult:
         """Handle bluetooth discovery."""
         await self.async_set_unique_id(discovery_info.address)
-        self._abort_if_unique_id_configured()
+        # Backfill first, so a legacy entry is recognized as already configured.
         self._migrate_legacy_entry(discovery_info.address)
+        self._abort_if_unique_id_configured()
 
         device_name = discovery_info.name or discovery_info.address
         if not _is_ooni(device_name):

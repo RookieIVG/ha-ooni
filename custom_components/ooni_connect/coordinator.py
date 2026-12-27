@@ -17,6 +17,7 @@ from .const import (
     DOMAIN,
     MIN_RETRY_INTERVAL,
     OUT_OF_SLOTS_RETRY_INTERVAL,
+    SHUTDOWN_TIMEOUT,
     UPDATE_INTERVAL,
 )
 
@@ -87,8 +88,8 @@ class OoniConnectCoordinator(DataUpdateCoordinator[Any]):
                 # blocks an immediate respawn if the task fails very quickly.
                 self._connecting = True
                 self._last_connect_attempt = now
-                self._connection_task = self.hass.async_create_task(
-                    self._connect_in_background()
+                self._connection_task = self.hass.async_create_background_task(
+                    self._connect_in_background(), name=f"{DOMAIN}_connect"
                 )
         return self.data
 
@@ -156,6 +157,10 @@ class OoniConnectCoordinator(DataUpdateCoordinator[Any]):
 
         if self._connection_task is not None and not self._connection_task.done():
             self._connection_task.cancel()
+            # Let the task release a half-open link before the entry is reloaded.
+            await asyncio.wait(
+                {self._connection_task}, timeout=SHUTDOWN_TIMEOUT
+            )
 
         client = self.client
         self.client = None
