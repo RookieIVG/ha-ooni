@@ -16,7 +16,7 @@ A Home Assistant integration for the **Ooni Digital Thermometer** (standard on t
 - **Auto-discovery:** Home Assistant detects the device automatically when it is powered on and in range.
 - **Setup connection check:** during setup the integration tests reachability and, if it can't connect, explains why (signal strength, proxy slots, the Ooni app still being connected, …) instead of silently adding a dead device.
 - **Resilient reconnect:** automatic background reconnect with a cooldown, plus a longer back-off when an ESPHome Bluetooth proxy is temporarily out of connection slots.
-- **Localized:** English and German translations included.
+- **Localized:** available in English, Danish, Dutch, French, German, Italian, Norwegian, Polish, Portuguese (Portugal and Brazil), Spanish and Swedish.
 
 ## 📦 Installation
 

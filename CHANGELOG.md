@@ -3,6 +3,13 @@
 All notable changes to this project are documented in this file. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Translations for Danish, Dutch, French, Italian, Norwegian, Polish, Portuguese
+  (Portugal and Brazil), Spanish and Swedish.
+
 ## [1.2.0] - 2026-12-27
 
 ### Fixed
@@ -66,6 +73,7 @@ All notable changes to this project are documented in this file. Versions follow
 
 - Initial release.
 
+[Unreleased]: https://github.com/RookieIVG/ha-ooni/compare/1.2.0...HEAD
 [1.2.0]: https://github.com/RookieIVG/ha-ooni/compare/1.1.2...1.2.0
 [1.1.2]: https://github.com/RookieIVG/ha-ooni/compare/1.1.1...1.1.2
 [1.1.1]: https://github.com/RookieIVG/ha-ooni/compare/1.1.0...1.1.1

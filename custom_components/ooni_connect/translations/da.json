@@ -1,0 +1,61 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "bluetooth_confirm": {
+        "title": "Tilføj Ooni Connect-enhed",
+        "description": "Vil du konfigurere **{name}**?"
+      },
+      "user": {
+        "title": "Tilføj Ooni Connect-enhed",
+        "description": "Vælg det Ooni-termometer, du vil tilføje. Sørg for, at det er tændt og ikke er forbundet til Ooni-appen.",
+        "data": {
+          "address": "Enhed"
+        }
+      },
+      "connection_check": {
+        "title": "Enheden blev fundet, men kan ikke nås",
+        "description": "**{name}** blev fundet via Bluetooth (signalstyrke: {rssi} dBm), men Home Assistant kunne ikke oprette forbindelse.\n\n**Fejl:** `{error}`\n\nEnheden bliver tilføjet, men **der vises ingen sensordata, før en forbindelse lykkes**.\n\nAlmindelige årsager:\n- **Ooni-appen er åben** på en telefon i nærheden — luk den helt, da den blokerer for andre forbindelser\n- **Parringsproblem** — nulstil termometeret til fabriksindstillingerne\n- **For få ledige forbindelser i Bluetooth-proxyen** — tilføj endnu en proxy tæt på enheden\n- **Proxyen er for langt væk** — flyt en proxy tættere på ovnen\n\nHome Assistant bliver ved med at prøve automatisk i baggrunden.",
+        "submit": "Tilføj alligevel"
+      }
+    },
+    "abort": {
+      "already_configured": "Enheden er allerede konfigureret",
+      "not_ooni_device": "Dette ser ikke ud til at være en Ooni-enhed.",
+      "no_devices_found": "Ingen Ooni-enheder fundet. Sørg for, at termometeret er tændt og ikke er forbundet til Ooni-appen."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery": {
+        "name": "Batteri"
+      },
+      "ambient_a": {
+        "name": "Omgivelsestemperatur A"
+      },
+      "ambient_b": {
+        "name": "Omgivelsestemperatur B"
+      },
+      "probe_p1": {
+        "name": "Sonde 1"
+      },
+      "probe_p2": {
+        "name": "Sonde 2"
+      }
+    },
+    "binary_sensor": {
+      "status_connected": {
+        "name": "Bluetooth-forbindelse"
+      },
+      "probe_p1_connected": {
+        "name": "Sonde 1 tilsluttet"
+      },
+      "probe_p2_connected": {
+        "name": "Sonde 2 tilsluttet"
+      },
+      "eco_mode": {
+        "name": "Øko-tilstand"
+      }
+    }
+  }
+}

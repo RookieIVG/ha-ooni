@@ -1,0 +1,61 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "bluetooth_confirm": {
+        "title": "Ooni Connect-apparaat toevoegen",
+        "description": "Wil je **{name}** instellen?"
+      },
+      "user": {
+        "title": "Ooni Connect-apparaat toevoegen",
+        "description": "Selecteer de Ooni-thermometer die je wilt toevoegen. Zorg ervoor dat deze is ingeschakeld en niet met de Ooni-app is verbonden.",
+        "data": {
+          "address": "Apparaat"
+        }
+      },
+      "connection_check": {
+        "title": "Apparaat gevonden, maar niet bereikbaar",
+        "description": "**{name}** is via Bluetooth gevonden (signaalsterkte: {rssi} dBm), maar Home Assistant kon geen verbinding maken.\n\n**Fout:** `{error}`\n\nHet apparaat wordt toegevoegd, maar **er verschijnen geen sensorgegevens totdat een verbinding is gelukt**.\n\nVeelvoorkomende oorzaken:\n- **De Ooni-app is geopend** op een telefoon in de buurt — sluit de app volledig af, deze blokkeert andere verbindingen\n- **Koppelingsprobleem** — zet de thermometer terug naar de fabrieksinstellingen\n- **Te weinig vrije verbindingen op de Bluetooth-proxy** — voeg nog een proxy toe in de buurt van het apparaat\n- **Proxy te ver weg** — plaats een proxy dichter bij de oven\n\nHome Assistant blijft het op de achtergrond automatisch opnieuw proberen.",
+        "submit": "Toch toevoegen"
+      }
+    },
+    "abort": {
+      "already_configured": "Apparaat is al geconfigureerd",
+      "not_ooni_device": "Dit lijkt geen Ooni-apparaat te zijn.",
+      "no_devices_found": "Geen Ooni-apparaten gevonden. Zorg ervoor dat de thermometer is ingeschakeld en niet met de Ooni-app is verbonden."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery": {
+        "name": "Batterij"
+      },
+      "ambient_a": {
+        "name": "Omgevingstemperatuur A"
+      },
+      "ambient_b": {
+        "name": "Omgevingstemperatuur B"
+      },
+      "probe_p1": {
+        "name": "Sonde 1"
+      },
+      "probe_p2": {
+        "name": "Sonde 2"
+      }
+    },
+    "binary_sensor": {
+      "status_connected": {
+        "name": "Bluetooth-verbinding"
+      },
+      "probe_p1_connected": {
+        "name": "Sonde 1 aangesloten"
+      },
+      "probe_p2_connected": {
+        "name": "Sonde 2 aangesloten"
+      },
+      "eco_mode": {
+        "name": "Eco-modus"
+      }
+    }
+  }
+}

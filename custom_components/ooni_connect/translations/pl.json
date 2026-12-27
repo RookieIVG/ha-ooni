@@ -1,0 +1,61 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "bluetooth_confirm": {
+        "title": "Dodaj urządzenie Ooni Connect",
+        "description": "Czy chcesz skonfigurować **{name}**?"
+      },
+      "user": {
+        "title": "Dodaj urządzenie Ooni Connect",
+        "description": "Wybierz termometr Ooni, który chcesz dodać. Upewnij się, że jest włączony i nie jest połączony z aplikacją Ooni.",
+        "data": {
+          "address": "Urządzenie"
+        }
+      },
+      "connection_check": {
+        "title": "Urządzenie wykryte, ale nieosiągalne",
+        "description": "Wykryto **{name}** przez Bluetooth (siła sygnału: {rssi} dBm), ale Home Assistant nie mógł nawiązać połączenia.\n\n**Błąd:** `{error}`\n\nUrządzenie zostanie dodane, ale **dane z czujników pojawią się dopiero po udanym połączeniu**.\n\nNajczęstsze przyczyny:\n- **Aplikacja Ooni jest otwarta** na telefonie w pobliżu — zamknij ją całkowicie, ponieważ blokuje inne połączenia\n- **Problem z parowaniem** — przywróć ustawienia fabryczne termometru\n- **Za mało wolnych połączeń w proxy Bluetooth** — dodaj kolejne proxy w pobliżu urządzenia\n- **Proxy jest za daleko** — umieść proxy bliżej pieca\n\nHome Assistant będzie automatycznie ponawiać próby w tle.",
+        "submit": "Dodaj mimo to"
+      }
+    },
+    "abort": {
+      "already_configured": "Urządzenie jest już skonfigurowane",
+      "not_ooni_device": "To nie wygląda na urządzenie Ooni.",
+      "no_devices_found": "Nie znaleziono urządzeń Ooni. Upewnij się, że termometr jest włączony i nie jest połączony z aplikacją Ooni."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery": {
+        "name": "Bateria"
+      },
+      "ambient_a": {
+        "name": "Temperatura otoczenia A"
+      },
+      "ambient_b": {
+        "name": "Temperatura otoczenia B"
+      },
+      "probe_p1": {
+        "name": "Sonda 1"
+      },
+      "probe_p2": {
+        "name": "Sonda 2"
+      }
+    },
+    "binary_sensor": {
+      "status_connected": {
+        "name": "Połączenie Bluetooth"
+      },
+      "probe_p1_connected": {
+        "name": "Sonda 1 podłączona"
+      },
+      "probe_p2_connected": {
+        "name": "Sonda 2 podłączona"
+      },
+      "eco_mode": {
+        "name": "Tryb eko"
+      }
+    }
+  }
+}
