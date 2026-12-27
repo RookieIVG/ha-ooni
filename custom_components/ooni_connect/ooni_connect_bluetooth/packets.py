@@ -122,9 +122,8 @@ class PacketNotify(Packet):
         #     ambient_a = from_scaled_nullable(data[2:4], SCALE, NULL)
         #
         # Returning None for a disconnected/idle channel lets HA show the sensor
-        # as unavailable instead of a bogus value. Also consider normalising all
-        # temperatures to a single unit (e.g. always Celsius) so the integration
-        # doesn't have to guess based on `temperature_unit`.
+        # as unavailable instead of a bogus value. Fahrenheit readings are
+        # converted to Celsius in the integration's sensor platform.
         # ---------------------------------------------------------------------
 
         return cls(

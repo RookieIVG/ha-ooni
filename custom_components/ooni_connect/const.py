@@ -23,6 +23,9 @@ OUT_OF_SLOTS_RETRY_INTERVAL = 300
 # single run doesn't exhaust all of a proxy's connection slots.
 CONNECT_MAX_ATTEMPTS = 3
 
+# Maximum seconds to wait on unload for a cancelled connection attempt to clean up.
+SHUTDOWN_TIMEOUT = 10
+
 MANUFACTURER = "Ooni"
 MODEL = "Digital Thermometer"
 DEFAULT_NAME = "Ooni Hub"

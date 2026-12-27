@@ -1,9 +1,7 @@
 from __future__ import annotations
 
 import logging
-from asyncio import Future
 from collections.abc import Callable
-from typing import TypeVar
 
 from bleak import BleakClient
 from bleak.backends.characteristic import BleakGATTCharacteristic
@@ -16,8 +14,6 @@ from .packets import Packet, PacketNotify
 from .services import NotifyCharacteristic
 
 _LOGGER = logging.getLogger(__name__)
-
-_PacketNotifyType = TypeVar("_PacketNotifyType", bound=PacketNotify)
 
 
 class Client:
@@ -80,33 +76,15 @@ class Client:
         try:
             client = Client(bleak_client, notify_callback)
             await client._start_notify()
-        except Exception:
+        except BaseException:
             # FIX: previously this swallowed the error (`pass`) and returned a
             # client wrapping an already-disconnected BleakClient. Re-raise so
             # the caller (e.g. the Home Assistant coordinator) can retry.
+            # BaseException also covers CancelledError: the device accepts only
+            # one connection, so a cancelled setup must not leave the link open.
             await bleak_client.disconnect()
             raise
         return client
 
     async def disconnect(self) -> None:
         await self.bleak_client.disconnect()
-
-    async def read(self, packet_type: type[_PacketNotifyType]) -> _PacketNotifyType:
-        # NOTE: this calls self.request(...), which is not implemented on Client
-        # (only PacketNotify.request exists and raises NotImplementedError).
-        # read() therefore cannot work until a request/write path is added.
-        # It is unused by the Home Assistant integration, which relies purely on
-        # notifications, but should be implemented or removed for completeness.
-        result: Future[_PacketNotifyType] = Future()
-
-        def _callback(packet: Packet) -> None:
-            if isinstance(packet, packet_type):
-                if not result.cancelled() and not result.done():
-                    result.set_result(packet)
-
-        self._notify_callbacks.append(_callback)
-        try:
-            await self.request(packet_type)  # type: ignore[attr-defined]
-            return await result
-        finally:
-            self._notify_callbacks.remove(_callback)

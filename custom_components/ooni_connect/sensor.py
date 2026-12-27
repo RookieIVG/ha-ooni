@@ -17,9 +17,11 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.device_registry import CONNECTION_BLUETOOTH, DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
+from homeassistant.util.unit_conversion import TemperatureConverter
 
 from .const import DOMAIN, MANUFACTURER, MODEL
 from .coordinator import OoniConnectCoordinator
+from .ooni_connect_bluetooth.packets import TemperatureUnit
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -119,7 +121,22 @@ class OoniTemperatureSensor(
         if flag is not None and not getattr(data, flag, False):
             return None
 
-        return getattr(data, self.entity_description.key, None)
+        value = getattr(data, self.entity_description.key, None)
+
+        # Values are assumed to follow the unit flag in the packet; entities are
+        # declared as Celsius, so normalize Fahrenheit readings.
+        if (
+            value is not None
+            and self.entity_description.device_class is SensorDeviceClass.TEMPERATURE
+            and data.temperature_unit is TemperatureUnit.FARENHEIT
+        ):
+            return round(
+                TemperatureConverter.convert(
+                    value, UnitOfTemperature.FAHRENHEIT, UnitOfTemperature.CELSIUS
+                ),
+                1,
+            )
+        return value
 
     @property
     def available(self) -> bool:
