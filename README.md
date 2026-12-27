@@ -58,6 +58,15 @@ This is a custom integration, so add it as a **Custom repository**:
 | Probe 1 / 2 connected    | Binary Sensor | Whether the probe is physically plugged in           |
 | Eco mode                 | Binary Sensor | Status of the power-saving mode                      |
 
+### Showing temperatures in Fahrenheit
+
+The thermometer always sends Celsius, whatever unit its display uses. Home Assistant does the conversion:
+
+- **Single sensors:** open the sensor, go to its settings (gear icon) and set **Unit of measurement** to `°F`. Repeat this for each temperature sensor.
+- **All of Home Assistant:** set the unit system to **US customary** under **Settings → System → General**. This also changes other units, such as length and weight.
+
+> **Note:** Automations with fixed thresholds compare against the unit shown in Home Assistant. Adjust them after changing the unit, e.g. 400 °C to 752 °F.
+
 ## ❓ Troubleshooting
 
 **Device is not found**
