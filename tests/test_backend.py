@@ -39,6 +39,14 @@ def test_decode_flags(flag, p1, p2, eco, unit) -> None:
     assert packet.temperature_unit is unit
 
 
+def test_display_unit_does_not_change_values() -> None:
+    """The device sends Celsius even when its display is set to Fahrenheit."""
+    fahrenheit = PacketNotify.decode(_payload(0x04, (23, 23, 27, 23)))
+    celsius = PacketNotify.decode(_payload(0x14, (23, 23, 27, 23)))
+    assert fahrenheit.temperature_unit is TemperatureUnit.FARENHEIT
+    assert fahrenheit.probe_p1 == celsius.probe_p1 == 27
+
+
 def test_decode_no_reading() -> None:
     packet = PacketNotify.decode(_payload(0x1C, (31868, 9999, 10000, 0xFFFF)))
     assert packet.ambient_b is None
